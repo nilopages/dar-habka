@@ -110,3 +110,15 @@ footer { border-top:1px solid var(--line); color:var(--muted); padding:15px 0 24
 .services a {display:flex;align-items:center;min-height:35px;}
 :root {background:#faf6ee;color:#30261b;} .site {--red:#654b22;--muted:#5d503c;--line:#dfd0b4;} .button {background:#654b22;}
 .map a {display:inline-flex;align-items:center;min-height:44px;} .site ul.services {margin-bottom:4px;}
+
+/* hero: logo in its own column, text never wraps around it */
+@media (min-width:481px){
+  .hero{ grid-template-columns:minmax(0,1fr) 136px; align-items:start; gap:28px; }
+  .hero .intro{ grid-column:1; grid-row:1; min-width:0; }
+  .hero img{ grid-column:2; grid-row:1; width:136px; height:136px; margin:0; align-self:start; }
+}
+@media (max-width:480px){
+  .hero{ display:grid; grid-template-columns:1fr; gap:16px; align-items:start; }
+  .hero img{ grid-column:1; grid-row:1; width:88px; height:88px; margin:0; }
+  .hero .intro{ grid-column:1; grid-row:2; min-width:0; }
+}
